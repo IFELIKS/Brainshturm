@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Brainshturm — Felix Games Entertainment</title>
+<meta name="description" content="Brainshturm — шахи та шашки від Felix Games Entertainment. Грай проти MEGABRAIN, змагайся онлайн і піднімайся у глобальному лідерборді.">
+
+<style>
+:root { --bg: #14100c; --panel: #211910; --panel-light: #2b2117; --line: #503b25; --gold: #ffc328; --gold-light: #ffda78; --text: #f3d28a; --muted: #c0a77b; --dark-text: #211609; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; font-size: 16px; line-height: 1.65; }
+button, input { font: inherit; font-style: italic; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+header { position: sticky; top: 0; z-index: 20; background: rgba(20, 16, 12, .92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+.nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--gold); font-size: 19px; font-weight: 900; letter-spacing: .07em; }
+.brand-piece { width: 36px; height: 42px; object-fit: contain; cursor: pointer; transition: transform .35s; }
+.brand-piece:hover { transform: translateY(-4px) rotate(-7deg); }
+.brand-piece.transformed { animation: queenTransform .75s ease; }
+@keyframes queenTransform { 0% { transform: scale(1) rotate(0); } 40% { transform: scale(1.7) rotate(180deg); filter: drop-shadow(0 0 12px #e9ae35); } 100% { transform: scale(1) rotate(360deg); } }
+.nav-right { display: flex; align-items: center; gap: 25px; }
+.nav-links { display: flex; gap: 22px; }
+.nav-links a { color: var(--muted); font-size: 14px; transition: color .2s; }
+.nav-links a:hover { color: var(--gold); }
+.lang { display: flex; gap: 5px; padding: 4px; background: #302317; border: 1px solid var(--line); border-radius: 10px; }
+.lang button { border: 0; background: transparent; color: var(--muted); padding: 5px 10px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 900; }
+.lang button.active { background: var(--gold); color: var(--dark-text); box-shadow: 0 2px 7px rgba(0, 0, 0, .3); }
+
+.texture { position: relative; isolation: isolate; }
+.texture::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5; background-position: center; background-size: cover; mix-blend-mode: soft-light; }
+.texture > .wrap { position: relative; z-index: 1; }
+.birch::before { background-image: linear-gradient(rgba(20, 16, 12, .55), rgba(20, 16, 12, .55)), url("images/wood_birch.png"); }
+.oak::before { background-image: linear-gradient(rgba(20, 16, 12, .50), rgba(20, 16, 12, .50)), url("images/wood_oak.png"); }
+
+.hero { min-height: 570px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 35px; padding: 65px 0 75px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; background: #302317; border: 1px solid #735526; color: var(--gold); border-radius: 100px; padding: 6px 13px; font-size: 12px; font-weight: 900; letter-spacing: .06em; margin-bottom: 22px; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 9px var(--gold); }
+h1 { font-size: clamp(43px, 6vw, 72px); line-height: 1.03; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 900; color: var(--gold); }
+h1 span:last-child { color: var(--text); }
+.lead { max-width: 560px; color: var(--muted); font-size: 18px; margin: 0 0 30px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 17px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #ffdc78, #e9a91e); color: #26190a; padding: 15px 25px; border-radius: 13px; font-weight: 900; box-shadow: 0 5px 0 #98630c, 0 12px 25px rgba(0, 0, 0, .35); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 #98630c, 0 8px 18px rgba(0, 0, 0, .35); }
+.btn:focus-visible, .lang button:focus-visible, .brand-piece:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.meta { color: var(--muted); font-size: 13px; }
+.hero-visual { position: relative; min-height: 350px; display: grid; place-items: center; }
+.hero-glow { position: absolute; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(230, 179, 78, .25), transparent 70%); }
+.hero-piece { position: relative; width: min(270px, 65vw); max-height: 340px; object-fit: contain; filter: drop-shadow(0 25px 18px rgba(0, 0, 0, .5)); animation: floatPiece 4s ease-in-out infinite; }
+@keyframes floatPiece { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.visual-caption { position: absolute; bottom: 4px; color: var(--gold); font-size: 11px; font-weight: 900; letter-spacing: .25em; }
+
+section { padding: 75px 0; border-top: 1px solid rgba(130, 104, 71, .25); }
+.section-heading { max-width: 680px; margin-bottom: 35px; }
+.section-heading h2 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 43px); letter-spacing: -.025em; line-height: 1.15; color: var(--gold); }
+.section-heading p { color: var(--muted); margin: 0; font-size: 16px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+.card { min-height: 180px; background: rgba(39, 29, 19, .94); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: 0 8px 25px rgba(0, 0, 0, .18); transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0, 0, 0, .3); }
+.card-icon { width: 42px; height: 42px; display: grid; place-items: center; background: #45321c; border: 1px solid #735526; border-radius: 12px; font-size: 21px; margin-bottom: 17px; }
+.card h3 { font-size: 17px; margin: 0 0 7px; color: var(--gold); }
+.card p { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0; }
+
+.megabrain { background: #211910; color: var(--text); overflow: hidden; }
+.megabrain .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 45px; }
+.megabrain h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.025em; margin: 0 0 15px; color: var(--gold); }
+.megabrain h2 span { color: var(--gold-light); }
+.megabrain p { color: var(--muted); max-width: 520px; }
+.megabrain-badge { display: inline-block; border: 1px solid #80612f; border-radius: 100px; padding: 6px 13px; color: var(--gold-light); font-size: 11px; font-weight: 900; letter-spacing: .08em; margin-bottom: 18px; }
+.brain-piece { width: min(230px, 70%); max-height: 260px; object-fit: contain; justify-self: center; filter: drop-shadow(0 20px 25px rgba(0, 0, 0, .5)); }
+
+.leader-card { background: #211910; border: 1px solid var(--line); color: var(--text); border-radius: 23px; padding: 35px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; box-shadow: 0 18px 55px rgba(0, 0, 0, .25); }
+.leader-card h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 0 0 13px; letter-spacing: -.025em; color: var(--gold); }
+.leader-card p { color: var(--muted); margin: 0; }
+.rank-preview { display: grid; gap: 9px; }
+.rank-row { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; padding: 13px 15px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 195, 40, .16); border-radius: 12px; }
+.rank-number { color: var(--gold); font-weight: 900; }
+.rank-name { color: var(--text); font-size: 14px; }
+.rank-elo { font-size: 13px; color: var(--gold-light); font-weight: 900; }
+.rank-note { color: var(--muted); font-size: 11px; text-align: right; margin-top: 5px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.step { background: rgba(39, 29, 19, .94); border: 1px solid var(--line); border-radius: 17px; padding: 22px; }
+.step-number { width: 35px; height: 35px; display: grid; place-items: center; background: #45321c; border: 1px solid #735526; color: var(--gold); border-radius: 11px; font-weight: 900; margin-bottom: 14px; }
+.step h3 { margin: 0 0 6px; font-size: 16px; color: var(--gold); }
+.step p { margin: 0; font-size: 14px; color: var(--muted); }
+
+.faq { max-width: 850px; }
+.faq details { background: rgba(39, 29, 19, .94); border: 1px solid var(--line); border-radius: 13px; padding: 17px 20px; margin: 10px 0; }
+.faq summary { color: var(--gold); font-weight: 900; cursor: pointer; }
+.faq details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+footer { background: #100c08; border-top: 1px solid var(--line); color: var(--muted); padding: 35px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer-brand { color: var(--gold); font-weight: 900; letter-spacing: .09em; }
+.footer-small { font-size: 12px; }
+
+@media (max-width: 850px) { .nav-links { display: none; } .hero { grid-template-columns: 1fr; padding: 48px 0; text-align: center; } .lead { margin-left: auto; margin-right: auto; } .cta { justify-content: center; } .hero-visual { min-height: 280px; } .hero-piece { width: 210px; max-height: 260px; } .grid { grid-template-columns: repeat(2, 1fr); } .megabrain .wrap { grid-template-columns: 1fr; text-align: center; } .megabrain p { margin-left: auto; margin-right: auto; } .brain-piece { width: 160px; } .leader-card { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .wrap { width: min(100% - 28px, 1120px); } .nav { min-height: 65px; } .brand { font-size: 15px; } .brand-piece { width: 29px; height: 35px; } .nav-right { gap: 10px; } .grid { grid-template-columns: 1fr; } section { padding: 55px 0; } .leader-card { padding: 23px; } .rank-row { grid-template-columns: 25px 1fr auto; } }
+</style>
+</head>
+
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#" aria-label="Brainshturm home"><img id="logoPiece" class="brand-piece" src="images/Pawn_black.png" alt="Brainshturm pawn" role="button" tabindex="0" title="Easter egg"><span>BRAINSHTURM</span></a>
+<div class="nav-right"><nav class="nav-links"><a href="#features" data-i="nav_features">Можливості</a><a href="#leaderboard" data-i="nav_leaderboard">Лідерборд</a><a href="#download" data-i="nav_download">Завантажити</a></nav><div class="lang" role="group" aria-label="Language"><button data-lang="uk" class="active" aria-pressed="true">UA</button><button data-lang="en" aria-pressed="false">EN</button></div></div>
+</div></header>
+
+<main>
+<div class="texture birch"><div class="wrap hero">
+<div><div class="eyebrow"><span class="eyebrow-dot"></span><span data-i="eyebrow">FELIX GAMES ENTERTAINMENT</span></div><h1><span data-i="hero_line1">Шахи й шашки.</span><br><span data-i="hero_line2">Твій наступний хід.</span></h1><p class="lead" data-i="hero_desc">Грай проти MEGABRAIN, змагайся онлайн із гравцями з усього світу та піднімайся у глобальному лідерборді.</p><div class="cta" id="download"><a class="btn" href="Brainshturm_Windows.zip" download><span>↓</span><span data-i="download_btn">Завантажити для Windows</span></a><span class="meta" data-i="download_meta">Безкоштовно · ZIP · Windows</span></div></div>
+<div class="hero-visual"><div class="hero-glow"></div><img class="hero-piece" src="images/Pawn_white.png" alt="White chess pawn"><div class="visual-caption">FELIX GAMES ENTERTAINMENT</div></div>
+</div></div>
+
+<section class="texture oak" id="features"><div class="wrap"><div class="section-heading"><h2 data-i="features_title">Більше, ніж просто настільні ігри.</h2><p data-i="features_desc">Усе необхідне для гри, змагання та розвитку власного рейтингу.</p></div><div class="grid">
+<article class="card"><div class="card-icon">♟</div><h3>MEGABRAIN</h3><p data-i="f1">Найсильніший рівень бота. Глибокий пошук ходів у шахах і шашках, а за наявності Stockfish — додаткова шахова потужність.</p></article>
+<article class="card"><div class="card-icon">🌐</div><h3 data-i="f2_title">Глобальний онлайн</h3><p data-i="f2">Грай із суперниками з інших країн. Автоматичний пошук, випадковий колір і відображення пінгу.</p></article>
+<article class="card"><div class="card-icon">🏆</div><h3 data-i="f3_title">ELO та лідерборд</h3><p data-i="f3">Рейтинг шахів і шашок, сумарне ELO та глобальна таблиця гравців.</p></article>
+<article class="card"><div class="card-icon">♜</div><h3 data-i="f4_title">Повні правила</h3><p data-i="f4">Рокіровка, взяття на проході, перетворення пішака та правила нічиєї.</p></article>
+<article class="card"><div class="card-icon">🌍</div><h3 data-i="f5_title">Чотири мови</h3><p data-i="f5">Українська, англійська, французька та німецька мови інтерфейсу гри.</p></article>
+<article class="card"><div class="card-icon">🎖</div><h3 data-i="f6_title">Досягнення</h3><p data-i="f6">13 нагород за перемоги, серії, прогрес та сильних суперників.</p></article>
+</div></div></section>
+
+<section class="megabrain"><div class="wrap"><div><div class="megabrain-badge" data-i="brain_badge">НАЙВИЩИЙ РІВЕНЬ СКЛАДНОСТІ</div><h2><span>MEGABRAIN.</span><br><span data-i="brain_title">Спробуй переграти його.</span></h2><p data-i="brain_desc">Найскладніший суперник у Brainshturm. Він аналізує можливі продовження партії та шукає сильні відповіді на твої ходи.</p></div><img class="brain-piece" src="images/Queen_black.png" alt="Black chess queen"></div></section>
+
+<section class="texture birch" id="leaderboard"><div class="wrap"><div class="leader-card"><div><div class="eyebrow"><span class="eyebrow-dot"></span><span data-i="global_label">GLOBAL RANKING</span></div><h2 data-i="leader_title">Твій рейтинг.<br>Увесь світ.</h2><p data-i="leader_desc">Глобальний лідерборд Brainshturm об'єднує гравців у спільній таблиці. Змагайся за перше місце у шахах, шашках або за сумарним ELO.</p></div><div class="rank-preview"><div class="rank-row"><span class="rank-number">01</span><span class="rank-name" data-i="rank_chess">Шаховий рейтинг</span><span class="rank-elo">CHS</span></div><div class="rank-row"><span class="rank-number">02</span><span class="rank-name" data-i="rank_checkers">Рейтинг шашок</span><span class="rank-elo">CHK</span></div><div class="rank-row"><span class="rank-number">03</span><span class="rank-name" data-i="rank_total">Сумарний рейтинг</span><span class="rank-elo">ELO</span></div><div class="rank-note" data-i="rank_note">Рейтингові категорії лідерборда</div></div></div></div></section>
+
+<section class="texture oak"><div class="wrap"><div class="section-heading"><h2 data-i="how_title">Три кроки до гри.</h2><p data-i="how_desc">Почати грати дуже просто.</p></div><div class="steps"><article class="step"><div class="step-number">1</div><h3 data-i="step1_title">Завантаж</h3><p data-i="step1_desc">Завантаж ZIP-архів Brainshturm для Windows.</p></article><article class="step"><div class="step-number">2</div><h3 data-i="step2_title">Розпакуй</h3><p data-i="step2_desc">Розпакуй архів у зручну папку на комп'ютері.</p></article><article class="step"><div class="step-number">3</div><h3 data-i="step3_title">Запусти</h3><p data-i="step3_desc">Відкрий Brainshturm.exe та починай грати.</p></article></div></div></section>
+
+<section><div class="wrap faq"><div class="section-heading"><h2 data-i="faq_title">Часті запитання.</h2></div><details><summary data-i="q1">Як змінити свій нікнейм?</summary><p data-i="a1">Натисни на іконку олівця біля свого нікнейму в головному меню. Потім введи новий нікнейм з клавіатури та натисни ENTER, щоб зберегти зміни.</p></details><details><summary data-i="q2">Де зберігається мій прогрес?</summary><p data-i="a2">Профіль гравця зберігається локально у profile.json. Не видаляй його, щоб не втратити локальний прогрес.</p></details><details><summary data-i="q3">Як працює глобальний лідерборд?</summary><p data-i="a3">Гра синхронізує дані профілю з центральним сервером. Для перегляду глобального рейтингу потрібне підключення до сервера.</p></details><details><summary data-i="q4">Що робити, якщо онлайн не працює?</summary><p data-i="a4">Перевір інтернет-з'єднання, налаштування брандмауера та наявність актуальної версії гри.</p></details><details><summary data-i="q5">Які мови доступні?</summary><p data-i="a5">У грі доступні українська, англійська, французька та німецька.</p></details></div></section>
+</main>
+
+<footer><div class="wrap footer-inner"><div><div class="footer-brand">FELIX GAMES ENTERTAINMENT</div><div class="footer-small" data-i="footer_line">Створено з любов'ю до класичних настільних ігор.</div></div><div class="footer-small">© 2026 FGE</div></div></footer>
+
+<script>
+(function () {
+const translations = {
+uk: { nav_features:"Можливості", nav_leaderboard:"Лідерборд", nav_download:"Завантажити", eyebrow:"FELIX GAMES ENTERTAINMENT", hero_line1:"Шахи й шашки.", hero_line2:"Твій наступний хід.", hero_desc:"Грай проти MEGABRAIN, змагайся онлайн із гравцями з усього світу та піднімайся у глобальному лідерборді.", download_btn:"Завантажити для Windows", download_meta:"Безкоштовно · ZIP · Windows", features_title:"Більше, ніж просто настільні ігри.", features_desc:"Усе необхідне для гри, змагання та розвитку власного рейтингу.", f1:"Найсильніший рівень бота. Глибокий пошук ходів у шахах і шашках, а за наявності Stockfish — додаткова шахова потужність.", f2_title:"Глобальний онлайн", f2:"Грай із суперниками з інших країн. Автоматичний пошук, випадковий колір і відображення пінгу.", f3_title:"ELO та лідерборд", f3:"Рейтинг шахів і шашок, сумарне ELO та глобальна таблиця гравців.", f4_title:"Повні правила", f4:"Рокіровка, взяття на проході, перетворення пішака та правила нічиєї.", f5_title:"Чотири мови", f5:"Українська, англійська, французька та німецька мови інтерфейсу гри.", f6_title:"Досягнення", f6:"13 нагород за перемоги, серії, прогрес та сильних суперників.", brain_badge:"НАЙВИЩИЙ РІВЕНЬ СКЛАДНОСТІ", brain_title:"Спробуй переграти його.", brain_desc:"Найскладніший суперник у Brainshturm. Він аналізує можливі продовження партії та шукає сильні відповіді на твої ходи.", global_label:"GLOBAL RANKING", leader_title:"Твій рейтинг.<br>Увесь світ.", leader_desc:"Глобальний лідерборд Brainshturm об'єднує гравців у спільній таблиці. Змагайся за перше місце у шахах, шашках або за сумарним ELO.", rank_chess:"Шаховий рейтинг", rank_checkers:"Рейтинг шашок", rank_total:"Сумарний рейтинг", rank_note:"Рейтингові категорії лідерборда", how_title:"Три кроки до гри.", how_desc:"Почати грати дуже просто.", step1_title:"Завантаж", step1_desc:"Завантаж ZIP-архів Brainshturm для Windows.", step2_title:"Розпакуй", step2_desc:"Розпакуй архів у зручну папку на комп'ютері.", step3_title:"Запусти", step3_desc:"Відкрий Brainshturm.exe та починай грати.", faq_title:"Часті запитання.", q1:"Як змінити свій нікнейм?", a1:"Натисни на іконку олівця біля свого нікнейму в головному меню. Потім введи новий нікнейм з клавіатури та натисни ENTER, щоб зберегти зміни.", q2:"Де зберігається мій прогрес?", a2:"Профіль гравця зберігається локально у profile.json. Не видаляй його, щоб не втратити локальний прогрес.", q3:"Як працює глобальний лідерборд?", a3:"Гра синхронізує дані профілю з центральним сервером. Для перегляду глобального рейтингу потрібне підключення до сервера.", q4:"Що робити, якщо онлайн не працює?", a4:"Перевір інтернет-з'єднання, налаштування брандмауера та наявність актуальної версії гри.", q5:"Які мови доступні?", a5:"У грі доступні українська, англійська, французька та німецька.", footer_line:"Створено з любов'ю до класичних настільних ігор." },
+en: { nav_features:"Features", nav_leaderboard:"Leaderboard", nav_download:"Download", eyebrow:"FELIX GAMES ENTERTAINMENT", hero_line1:"Chess and checkers.", hero_line2:"Your next move.", hero_desc:"Play against MEGABRAIN, compete online with players around the world and climb the global leaderboard.", download_btn:"Download for Windows", download_meta:"Free · ZIP · Windows", features_title:"More than just board games.", features_desc:"Everything you need to play, compete and improve your rating.", f1:"The highest bot difficulty. Deep move search in chess and checkers, with extra chess strength from Stockfish when available.", f2_title:"Global online", f2:"Play against opponents from other countries. Automatic matchmaking, random colour and ping display.", f3_title:"ELO & leaderboard", f3:"Chess and checkers ratings, combined ELO and a global player ranking.", f4_title:"Full rules", f4:"Castling, en passant, pawn promotion and draw rules.", f5_title:"Four languages", f5:"Ukrainian, English, French and German game interface.", f6_title:"Achievements", f6:"13 rewards for wins, streaks, progress and defeating stronger opponents.", brain_badge:"MAXIMUM DIFFICULTY", brain_title:"Try to outsmart it.", brain_desc:"The toughest opponent in Brainshturm. It analyzes possible continuations and searches for strong replies to your moves.", global_label:"GLOBAL RANKING", leader_title:"Your rating.<br>The whole world.", leader_desc:"The Brainshturm global leaderboard brings players together in one ranking. Compete for the top spot in chess, checkers or combined ELO.", rank_chess:"Chess rating", rank_checkers:"Checkers rating", rank_total:"Combined rating", rank_note:"Leaderboard rating categories", how_title:"Three steps to play.", how_desc:"Getting started is easy.", step1_title:"Download", step1_desc:"Download the Brainshturm ZIP archive for Windows.", step2_title:"Extract", step2_desc:"Extract the archive to a folder on your computer.", step3_title:"Launch", step3_desc:"Open Brainshturm.exe and start playing.", faq_title:"Frequently asked questions.", q1:"How do I change my nickname?", a1:"Click the pencil icon next to your nickname in the main menu. Type your new nickname using the keyboard and press ENTER to save your changes.", q2:"Where is my progress stored?", a2:"Your player profile is stored locally in profile.json. Keep it safe to preserve your local progress.", q3:"How does the global leaderboard work?", a3:"The game synchronizes profile data with a central server. A server connection is required to view the global ranking.", q4:"What if online mode does not work?", a4:"Check your internet connection, firewall settings and make sure you have the latest game version.", q5:"Which languages are available?", a5:"The game supports Ukrainian, English, French and German.", footer_line:"Made with love for classic board games." }
+};
+const nodes = document.querySelectorAll("[data-i]");
+function setLanguage(lang) { const dictionary = translations[lang] || translations.uk; document.documentElement.lang = lang; nodes.forEach(function(node) { const key=node.getAttribute("data-i"); if(dictionary[key] !== undefined) node.innerHTML=dictionary[key]; }); document.querySelectorAll(".lang button").forEach(function(button) { const active=button.dataset.lang===lang; button.classList.toggle("active",active); button.setAttribute("aria-pressed",active?"true":"false"); }); try { localStorage.setItem("bs-lang",lang); } catch(e) {} }
+document.querySelectorAll(".lang button").forEach(function(button){ button.addEventListener("click",function(){setLanguage(button.dataset.lang);}); });
+let savedLanguage="uk"; try { savedLanguage=localStorage.getItem("bs-lang")||"uk"; } catch(e) {} if(!translations[savedLanguage]) savedLanguage="uk"; setLanguage(savedLanguage);
+const logoPiece=document.getElementById("logoPiece"); let isQueen=false;
+function transformPiece(){ isQueen=!isQueen; logoPiece.classList.remove("transformed"); void logoPiece.offsetWidth; logoPiece.src=isQueen?"images/Queen_black.png":"images/Pawn_black.png"; logoPiece.classList.add("transformed"); }
+logoPiece.addEventListener("click",function(event){event.preventDefault();transformPiece();}); logoPiece.addEventListener("keydown",function(event){if(event.key==="Enter"||event.key===" "){event.preventDefault();transformPiece();}});
+})();
+</script>
+</body>
+</html>
